@@ -1,1415 +1,658 @@
 <!doctype html>
 <html lang="en">
 <head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Youssef Zerta: predictive control of cellular function</title>
+<meta name="description" content="Youssef Zerta (also published as Youssef Naciri Zerta). Research on intervention design for cell regulation, causal representation learning, and the predictive control of cellular function.">
+<meta property="og:title" content="Youssef Zerta">
+<meta property="og:description" content="Can we predictably control what a cell does?">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://l1boll.github.io/">
+<link rel="canonical" href="https://l1boll.github.io/">
 <link rel="icon" href="/favicon.ico" type="image/x-icon">
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Youssef Naciri Zerta — Predictive control of cellular function</title>
-<meta name="description" content="Youssef Naciri Zerta — research on decision-relevant perturbation experiments, causal representations of gene regulation, and the predictive control of cellular function." />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400..700;1,400..700&display=swap">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Youssef Zerta",
+  "alternateName": "Youssef Naciri Zerta",
+  "url": "https://l1boll.github.io/",
+  "email": "mailto:youssef.zerta@biomedtech.ueuromed.org",
+  "sameAs": [
+    "https://github.com/L1BOLL",
+    "https://scholar.google.com/citations?user=NO59fb4AAAAJ&hl=en"
+  ]
+}
+</script>
 <style>
-  :root{
-    --bg:#E9EDEE;
-    --surface:#FDFEFE;
-    --ink:#0F1E1D;
-    --muted:#566463;
-    --line:#CFD7D6;
-    --signal:#1F6F78;
-    --signal-deep:#134A50;
-    --display:"Space Grotesk",system-ui,sans-serif;
-    --body:"Newsreader",Georgia,serif;
-    --mono:"JetBrains Mono",ui-monospace,monospace;
-    --maxw:1040px;
-  }
-
   *{box-sizing:border-box}
 
-  html{scroll-behavior:smooth}
+  html{
+    background:#fff;
+    -webkit-text-size-adjust:100%;
+  }
 
   body{
     margin:0;
-    background:var(--bg);
-    color:var(--ink);
-    font-family:var(--body);
-    font-size:18px;
+    color:#000;
+    font-family:"STIX Two Text","STIX Two","Times New Roman",Times,serif;
+    font-size:19px;
     line-height:1.5;
-    -webkit-font-smoothing:antialiased;
     text-rendering:optimizeLegibility;
   }
 
-  a{color:inherit}
+  h1,h2,h3,p,dl,dd,ul,figure{margin:0}
+  ul{padding:0;list-style:none}
 
-  ::selection{
-    background:var(--signal);
-    color:#fff;
+  a{
+    color:inherit;
+    text-decoration-thickness:1px;
+    text-underline-offset:.18em;
   }
+  a:hover{text-decoration-thickness:3px}
+  :focus-visible{outline:3px solid #000;outline-offset:4px}
+  ::selection{background:#000;color:#fff}
 
-  :focus-visible{
-    outline:2px solid var(--signal);
-    outline-offset:3px;
-    border-radius:2px;
-  }
-
-  .wrap{
-    max-width:var(--maxw);
+  .page{
+    max-width:1320px;
     margin:0 auto;
-    padding:0 28px;
+    padding:0 clamp(20px,4vw,56px);
   }
 
-  .eyebrow{
-    font-family:var(--mono);
-    font-size:12px;
-    letter-spacing:.14em;
-    text-transform:uppercase;
-    color:var(--signal-deep);
+  /* opening */
+
+  .top{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:space-between;
+    align-items:baseline;
+    gap:8px 40px;
+    padding-top:28px;
   }
-
-  /* ---- hero ---- */
-
-  .hero{
-    position:relative;
-    overflow:hidden;
+  h1{
+    font-size:24px;
+    font-weight:700;
+    line-height:1.2;
   }
-
-  #field{
-    position:absolute;
-    inset:0;
-    width:100%;
-    height:100%;
-    z-index:0;
-    opacity:.9;
-    -webkit-mask-image:radial-gradient(
-      120% 90% at 78% 30%,
-      #000 0%,
-      #000 45%,
-      transparent 78%
-    );
-    mask-image:radial-gradient(
-      120% 90% at 78% 30%,
-      #000 0%,
-      #000 45%,
-      transparent 78%
-    );
-  }
-
-  .hero .wrap{
-    position:relative;
-    z-index:1;
-    padding-top:88px;
-    padding-bottom:72px;
-  }
-
-  .name{
-    font-family:var(--display);
-    font-weight:600;
-    font-size:clamp(40px,7vw,76px);
-    line-height:1.02;
-    letter-spacing:-.02em;
-    margin:18px 0 0;
-  }
-
-  .vision{
-    font-family:var(--body);
-    font-size:clamp(20px,2.4vw,27px);
-    line-height:1.42;
-    max-width:34ch;
-    margin:26px 0 0;
-  }
-
-  .vision em{
-    font-style:italic;
-    color:var(--signal-deep);
-  }
-
-  .avail{
-    margin:22px 0 0;
-    max-width:56ch;
-    line-height:1.7;
-  }
-
   .links{
     display:flex;
     flex-wrap:wrap;
-    gap:10px 26px;
-    margin-top:34px;
-    font-family:var(--mono);
-    font-size:14px;
-    letter-spacing:.01em;
+    gap:4px 26px;
   }
 
-  .links a{
-    text-decoration:none;
-    padding-bottom:3px;
-    border-bottom:1px solid var(--line);
-    transition:color .18s ease,border-color .18s ease;
+  .question{
+    margin:clamp(88px,17vh,190px) 0 clamp(64px,12vh,130px) -.04em;
+    max-width:11.5em;
+    font-size:clamp(46px,10.2vw,150px);
+    font-weight:500;
+    line-height:.96;
+    letter-spacing:-.035em;
+    text-wrap:balance;
   }
 
-  .links a:hover{
-    color:var(--signal);
-    border-color:var(--signal);
+  .opening{padding-bottom:clamp(80px,12vh,140px)}
+  .opening p{max-width:35em}
+  .opening p + p{margin-top:1em}
+  .opening .lead{
+    font-size:clamp(23px,2.2vw,30px);
+    line-height:1.36;
+    max-width:29em;
   }
 
-  .links a span{
-    color:var(--muted);
+  /* everything after the opening hangs from one margin column */
+
+  .row{
+    display:grid;
+    grid-template-columns:minmax(190px,3fr) 9fr;
+    column-gap:clamp(28px,4vw,64px);
   }
 
-  /* ---- generic section ---- */
-
-  .section{
-    padding:64px 0;
-    border-top:1px solid var(--line);
+  section{
+    border-top:4px solid #000;
+    padding:20px 0 clamp(80px,12vh,140px);
+  }
+  h2{
+    font-size:clamp(28px,2.9vw,40px);
+    font-weight:500;
+    line-height:1.05;
+    letter-spacing:-.02em;
+    margin-bottom:clamp(44px,6vh,72px);
   }
 
-  .section-head{
+  .work + .work{
+    margin-top:clamp(56px,8vh,88px);
+    border-top:1px solid #000;
+    padding-top:22px;
+  }
+  .margin{
+    font-size:16px;
+    line-height:1.42;
+  }
+  .margin p + p{margin-top:.6em}
+  h3{
+    font-size:clamp(25px,2.5vw,34px);
+    font-weight:600;
+    line-height:1.14;
+    letter-spacing:-.012em;
+    max-width:24em;
+    margin-bottom:.6em;
+    text-wrap:balance;
+  }
+  .text p{max-width:36em}
+  .text p + p{margin-top:.85em}
+
+  /* tails figure */
+
+  figure{margin-top:48px}
+  figure svg{
+    display:block;
+    width:100%;
+    height:clamp(190px,30vw,400px);
+    overflow:visible;
+  }
+  figure polyline,figure line{
+    fill:none;
+    stroke:#000;
+    vector-effect:non-scaling-stroke;
+  }
+  figure .obs{stroke-width:2.5}
+  figure .null{stroke-width:1.25;stroke-dasharray:5 5}
+  figure .null-in{stroke:#fff;stroke-width:1.25;stroke-dasharray:5 5}
+  .tails{
     display:flex;
-    align-items:baseline;
     justify-content:space-between;
-    gap:20px;
-    flex-wrap:wrap;
-    margin-bottom:14px;
+    gap:24px;
+    margin-top:14px;
+    line-height:1.3;
   }
-
-  .section-head h2{
-    font-family:var(--display);
+  .tails div:last-child{text-align:right}
+  .tails b{
+    display:block;
+    font-size:clamp(30px,4vw,54px);
     font-weight:500;
-    font-size:clamp(22px,3vw,30px);
-    letter-spacing:-.01em;
-    margin:0;
+    line-height:1.1;
+    letter-spacing:-.02em;
   }
-
-  .section-note{
-    font-family:var(--body);
-    color:var(--muted);
-    font-size:17px;
-    max-width:46ch;
-  }
-
-  /* ---- research stack ---- */
-
-  .stack{
-    margin-top:30px;
-    display:grid;
-    gap:0;
-  }
-
-  .layer{
-    display:grid;
-    grid-template-columns:78px 1fr;
-    gap:0 26px;
-    padding:30px 0;
-    border-top:1px solid var(--line);
-    align-items:start;
-  }
-
-  .layer:first-child{
-    border-top:none;
-  }
-
-  .layer .idx{
-    font-family:var(--mono);
-    font-size:12.5px;
-    color:var(--signal);
-    padding-top:5px;
-    letter-spacing:.04em;
-  }
-
-  .layer .tag{
-    font-family:var(--mono);
-    font-size:11.5px;
-    letter-spacing:.13em;
-    text-transform:uppercase;
-    color:var(--muted);
-    margin:0 0 7px;
-  }
-
-  .layer h3{
-    font-family:var(--display);
-    font-weight:500;
-    font-size:21px;
-    letter-spacing:-.01em;
-    margin:0 0 4px;
-    line-height:1.2;
-  }
-
-  .layer .where{
-    font-family:var(--mono);
-    font-size:13px;
-    color:var(--signal-deep);
-    margin:0 0 12px;
-  }
-
-  .layer p{
-    margin:0;
-    font-size:17.5px;
-    line-height:1.5;
-    color:#26302f;
-    max-width:60ch;
-  }
-
-  .layer p + p{
-    margin-top:12px;
-  }
-
-  .layer .venue{
-    display:inline-block;
-    margin-top:13px;
-    font-family:var(--mono);
-    font-size:12.5px;
-    color:var(--muted);
-  }
-
-  .layer .venue b{
-    color:var(--ink);
-    font-weight:500;
-  }
-
-  .venue a{
-    color:var(--signal-deep);
-    text-decoration:none;
-    border-bottom:1px solid var(--line);
-    transition:color .18s ease,border-color .18s ease;
-  }
-
-  .venue a:hover{
-    color:var(--signal);
-    border-color:var(--signal);
-  }
-
-  .layer.flag{
-    background:var(--surface);
-    border-radius:14px;
-    border-top:none;
-    margin:14px 0;
-    padding:30px 28px;
-    box-shadow:
-      0 1px 0 var(--line),
-      0 18px 40px -34px rgba(15,30,29,.55);
-    position:relative;
-  }
-
-  .layer.flag::before{
-    content:"";
-    position:absolute;
-    left:0;
-    top:22px;
-    bottom:22px;
-    width:3px;
-    background:var(--signal);
-    border-radius:3px;
-  }
-
-  .layer.flag .idx{
-    color:var(--signal);
-  }
-
-  /* ---- research direction ---- */
-
-  .next{
-    margin-top:26px;
-    display:grid;
-    grid-template-columns:78px 1fr;
-    gap:0 26px;
-    align-items:start;
-  }
-
-  .next .arrow{
-    font-family:var(--mono);
-    color:var(--signal);
-    font-size:14px;
-    padding-top:5px;
-  }
-
-  .next h3{
-    font-family:var(--display);
-    font-weight:500;
-    font-size:21px;
-    margin:0 0 4px;
-    letter-spacing:-.01em;
-  }
-
-  .next p{
-    margin:0 0 14px;
-    font-size:17.5px;
-    color:#26302f;
-    max-width:60ch;
-  }
-
-  .next p:last-of-type{
-    margin-bottom:0;
-  }
-
-  .next .venue{
-    display:inline-block;
-    margin-top:11px;
-    font-family:var(--mono);
-    font-size:12.5px;
-    color:var(--muted);
-  }
-
-  .next + .next{
-    border-top:1px solid var(--line);
-    padding-top:26px;
-    margin-top:26px;
-  }
-
-  /* ---- background ---- */
-
-  .grid2{
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:40px;
-    margin-top:28px;
-  }
-
-  .block .blabel{
-    font-family:var(--mono);
-    font-size:11.5px;
-    letter-spacing:.13em;
-    text-transform:uppercase;
-    color:var(--muted);
-    margin:0 0 12px;
-  }
-
-  .edu h3{
-    font-family:var(--display);
-    font-weight:500;
-    font-size:19px;
-    margin:0 0 2px;
-  }
-
-  .edu .where{
-    font-family:var(--mono);
-    font-size:13px;
-    color:var(--signal-deep);
-    margin:0 0 4px;
-  }
-
-  .edu p{
-    margin:0;
-    font-size:16.5px;
-    color:var(--muted);
-  }
-
-  .skills dl{
-    margin:0;
-    display:grid;
-    gap:14px;
-  }
-
-  .skills dt{
-    font-family:var(--mono);
-    font-size:12px;
-    letter-spacing:.04em;
-    color:var(--signal-deep);
-    margin-bottom:3px;
-  }
-
-  .skills dd{
-    margin:0;
-    font-size:16.5px;
+  figcaption{
+    margin-top:24px;
+    font-size:16px;
     line-height:1.45;
-    color:#26302f;
+    max-width:42em;
   }
 
-  .langs{
-    margin-top:26px;
-  }
+  /* questions */
 
-  .langs p{
-    margin:0;
-    font-size:16.5px;
-    color:#26302f;
+  .open{max-width:52em}
+  .open + .open{margin-top:clamp(56px,9vh,96px)}
+  .open h3{
+    font-size:clamp(31px,4.6vw,62px);
+    font-weight:500;
+    line-height:1.04;
+    letter-spacing:-.025em;
+    max-width:17em;
+    margin-bottom:.5em;
   }
+  .open p{max-width:36em}
 
-  /* ---- footer ---- */
+  /* records */
+
+  .record + .record{
+    margin-top:22px;
+    border-top:1px solid #000;
+    padding-top:18px;
+  }
+  .record .title{
+    font-size:21px;
+    font-weight:600;
+    line-height:1.32;
+    max-width:34em;
+  }
+  .record p{max-width:36em}
 
   footer{
-    border-top:1px solid var(--line);
-    padding:46px 0 60px;
+    border-top:4px solid #000;
+    padding:20px 0 56px;
   }
 
-  .foot{
-    display:flex;
-    justify-content:space-between;
-    align-items:baseline;
-    gap:24px;
-    flex-wrap:wrap;
+  @media (max-width:760px){
+    body{font-size:18px}
+    .row{grid-template-columns:1fr;row-gap:14px}
+    .record.row{row-gap:4px}
+    .question{margin-top:72px;margin-bottom:64px}
   }
 
-  .foot .links{
-    margin-top:0;
-  }
-
-  .foot .place{
-    font-family:var(--mono);
-    font-size:13px;
-    color:var(--muted);
-  }
-
-  /* ---- reveal ---- */
-
-  .reveal{
-    opacity:0;
-    transform:translateY(14px);
-    transition:opacity .7s ease,transform .7s ease;
-  }
-
-  .reveal.in{
-    opacity:1;
-    transform:none;
-  }
-
-  @media (max-width:720px){
-    body{
-      font-size:17px;
-    }
-
-    .layer,
-    .next{
-      grid-template-columns:1fr;
-      gap:0;
-    }
-
-    .layer .idx,
-    .next .arrow{
-      padding-top:0;
-      margin-bottom:8px;
-    }
-
-    .layer.flag{
-      padding:26px 22px;
-    }
-
-    .grid2{
-      grid-template-columns:1fr;
-      gap:34px;
-    }
-
-    #field{
-      -webkit-mask-image:radial-gradient(
-        150% 70% at 70% 16%,
-        #000 0%,
-        #000 40%,
-        transparent 72%
-      );
-      mask-image:radial-gradient(
-        150% 70% at 70% 16%,
-        #000 0%,
-        #000 40%,
-        transparent 72%
-      );
-      opacity:.55;
-    }
-
-    .vision{
-      max-width:none;
-    }
-
-    .avail{
-      max-width:none;
-    }
-  }
-
-  @media (prefers-reduced-motion:reduce){
-    html{
-      scroll-behavior:auto;
-    }
-
-    .reveal{
-      opacity:1;
-      transform:none;
-      transition:none;
-    }
+  @media print{
+    body{font-size:11pt}
+    .question{font-size:44pt;margin:36pt 0}
+    section{padding-bottom:28pt}
+    .work,.record,figure{break-inside:avoid}
   }
 </style>
 </head>
 
 <body>
+<div class="page">
+
+<header>
+  <div class="top">
+    <h1>Youssef Zerta</h1>
+    <nav class="links" aria-label="Contact and profiles">
+      <a href="mailto:youssef.zerta@biomedtech.ueuromed.org">Email</a>
+      <a href="https://scholar.google.com/citations?user=NO59fb4AAAAJ&amp;hl=en">Google Scholar</a>
+      <a href="https://github.com/L1BOLL">GitHub</a>
+      <a href="cv.pdf">CV</a>
+    </nav>
+  </div>
+
+  <p class="question">Can we predictably control what a cell does?</p>
+</header>
 
 <main>
 
-  <header class="hero">
-    <canvas id="field" aria-hidden="true"></canvas>
-
-    <div class="wrap">
-      <p class="eyebrow reveal">
-        Causal perturbations · cell state · control
-      </p>
-
-      <h1 class="name reveal">
-        Youssef Naciri&nbsp;Zerta
-      </h1>
-
-      <p class="vision reveal">
-        Can we <em>predictably control</em> what a cell does? I want to understand
-        what must be learned from perturbations to design interventions that produce
-        a specified cellular function.
-      </p>
-
-      <p class="avail reveal">
-        My current work asks which experiments distinguish regulatory mechanisms that
-        matter for intervention choice, whether representations of cellular state predict
-        unseen perturbations, and how to evaluate such predictions against experimental
-        evidence. I started in wet-lab biotechnology; my research now combines causal
-        inference, dynamical modelling, single-cell data and scientific software.
-        Longer term, I am interested in both redirecting endogenous regulation and
-        programming new cellular responses.
-      </p>
-
-      <p class="eyebrow avail reveal">
-        Fès, Morocco · until February 2027 &nbsp;·&nbsp; Cambridge, UK · February–August 2027
-      </p>
-
-      <nav class="links reveal" aria-label="Profiles">
-        <a href="mailto:youssef.zerta@biomedtech.ueuromed.org">
-          <span>↳</span> Email
-        </a>
-        <a href="https://scholar.google.com/citations?user=NO59fb4AAAAJ&hl=en">
-          <span>↳</span> Google Scholar
-        </a>
-        <a href="https://github.com/L1BOLL">
-          <span>↳</span> GitHub
-        </a>
-        <a href="cv.pdf">
-          <span>↳</span> CV
-        </a>
-      </nav>
+  <div class="opening row">
+    <div class="margin">
+      <p>Fès, Morocco<br>until February 2027</p>
+      <p>Cambridge, UK<br>February to August 2027</p>
+      <p>Also published as<br>Youssef Naciri Zerta</p>
     </div>
-  </header>
+    <div>
+      <p class="lead">
+        I want to understand how to move cells between states and, eventually, how to
+        design new cellular functions.
+      </p>
+      <p>
+        It requires knowing how regulatory mechanisms give rise to cell states, what our
+        measurements and models can actually tell us about those mechanisms, and how to
+        use that knowledge to design interventions that work in conditions nobody has
+        tested before.
+      </p>
+      <p>
+        I trained in wet-lab biotechnology. My work now spans experimental systems
+        biology, causal representation learning, mechanistic modelling, perturbation
+        genomics and scientific software.
+      </p>
+    </div>
+  </div>
 
 
-  <section class="section">
-    <div class="wrap">
+  <section id="research">
+    <h2>Research</h2>
 
-      <div class="section-head">
-        <h2>Selected research</h2>
-        <p class="section-note">
-          From experimental interactions and computational representations to the
-          question of which interventions can reliably change cell state.
+    <article class="work row">
+      <div class="margin">
+        <p>2026–2027</p>
+        <p>EMBL-EBI, Saez Lab, with Rory Maizels, Wellcome Sanger Institute</p>
+        <p>Research project to February 2027, remote and part time. Thesis February to August 2027, on site and full time.</p>
+        <p>Ongoing.</p>
+      </div>
+      <div class="text">
+        <h3>Intervention design for cell regulation</h3>
+        <p>
+          Which experiments provide the information needed to reconstruct regulatory
+          mechanisms, predict cellular responses and choose an intervention? I combine
+          mechanistic modelling, identifiability theory and single-cell data analysis to
+          find out.
+        </p>
+        <p>
+          The next part, still planned, studies how regulatory activity varies
+          across cellular states, with the aim of connecting predictive models to
+          strategies for directing cell behaviour.
         </p>
       </div>
+    </article>
 
-      <div class="stack">
+    <article class="work row">
+      <div class="margin">
+        <p>2025 to present</p>
+        <p>EMBL-EBI, Saez Lab, with Open Targets</p>
+        <p>Co-lead developer, co-first author</p>
+        <p>Software in use. Manuscript in preparation</p>
+      </div>
+      <div class="text">
+        <h3><a href="https://annnet.sysbioverse.org/">AnnNet</a> and <a href="https://sysbioverse.org/">SysBioVerse</a></h3>
+        <p>
+          Biological interactions change with context, and a single graph throws that
+          context away. AnnNet keeps it: one annotated container for directed, signed,
+          hyperedge, multilayer and condition-specific networks, with lossless storage and
+          interoperability with NetworkX, igraph, graph-tool and PyTorch Geometric.
+        </p>
+        <p>
+          I designed its incidence representation, annotation model, storage format and
+          application interfaces. Groups at EMBL-EBI and Imperial College London use it,
+          and it is developed with <a href="https://scverse.org/">scverse</a> core developers for the single-cell Python
+          ecosystem.
+        </p>
+        <p>
+          It is now being extended into SysBioVerse (2026–), a consortium and shared
+          interface for regulatory, signalling, metabolic, cell–cell and multi-omic
+          causal-inference tools.
+        </p>
+      </div>
+    </article>
 
-        <article class="layer flag">
-          <div class="idx">2026–27</div>
-          <div>
-            <p class="tag">Thesis · perturbation biology · cell-state control</p>
+    <article class="work">
+      <div class="row">
+        <div class="margin">
+          <p>2026</p>
+          <p>Sole author</p>
+          <p>Accepted, NeurIPS 2026 workshop on Interpretability for Discovery. <a href="https://openreview.net/forum?id=ylq4DuLQjX">Read the paper</a></p>
+        </div>
+        <div class="text">
+          <h3>Sparsity, not alignment: how a standard interpretability test manufactures discovery</h3>
+          <p>
+            Do the features that sparse autoencoders find in a genomic foundation model
+            correspond to regulatory mechanism? I tested this against per-base ground truth
+            from saturation-mutagenesis massively parallel reporter assays. Run the standard
+            way, the test reports a discovery that survives label shuffling, repeat masking,
+            a likelihood baseline, three seeds, two autoencoder families and two
+            architectures.
+          </p>
+          <p>
+            The discovery is an artifact. The test thresholds one tail of a null
+            distribution. The same false-discovery-rate procedure applied to the other tail
+            finds more: 324 “discoveries” against 291. The two distributions differ in
+            spread, not location, and the effect grows with dictionary size, because sparser
+            units have noisier scores.
+          </p>
+          <p>
+            The paper proposes four diagnostics that cost nothing extra, a studentised
+            repair, and a noise ceiling showing that the accompanying reproducibility failure
+            comes from the size of the ground-truth dataset, not from the decomposition.
+          </p>
+        </div>
+      </div>
 
-            <h3>Which perturbations identify mechanisms that matter for control?</h3>
+      <figure>
+        <svg viewBox="0 0 1200 360" preserveAspectRatio="none" role="img" aria-labelledby="fig-title">
+          <title id="fig-title">Two distributions with the same centre and different spread. The wider one exceeds the 5% threshold in both tails.</title>
+          <polygon points="0.0,359 0.0,357.2 8.5,357.0 16.9,356.7 25.4,356.4 33.9,356.0 42.4,355.7 50.8,355.2 59.3,354.7 67.8,354.2 76.3,353.6 84.8,353.0 93.2,352.2 101.7,351.4 110.2,350.6 118.7,349.6 127.1,348.6 135.6,347.4 144.1,346.2 152.6,344.8 161.0,343.4 169.5,341.8 178.0,340.1 186.4,338.3 194.9,336.3 203.4,334.2 211.9,332.0 220.3,329.6 228.8,327.0 237.3,324.3 245.8,321.5 254.2,318.5 262.7,315.3 271.2,312.0 279.7,308.5 288.2,304.8 296.6,301.0 305.1,297.0 313.6,292.9 322.0,288.7 330.5,284.3 339.0,279.8 347.5,275.1 355.9,270.4 364.4,265.6 372.9,260.7 381.4,255.7 389.8,250.7 398.3,245.7 406.8,240.6 415.3,235.6 423.7,230.6 423.7,359"/>
+          <polygon points="776.2,359 776.2,230.6 784.7,235.6 793.2,240.6 801.7,245.7 810.2,250.7 818.6,255.7 827.1,260.7 835.6,265.6 844.0,270.4 852.5,275.1 861.0,279.8 869.5,284.3 877.9,288.7 886.4,292.9 894.9,297.0 903.4,301.0 911.9,304.8 920.3,308.5 928.8,312.0 937.3,315.3 945.8,318.5 954.2,321.5 962.7,324.3 971.2,327.0 979.7,329.6 988.1,332.0 996.6,334.2 1005.1,336.3 1013.5,338.3 1022.0,340.1 1030.5,341.8 1039.0,343.4 1047.5,344.8 1055.9,346.2 1064.4,347.4 1072.9,348.6 1081.3,349.6 1089.8,350.6 1098.3,351.4 1106.8,352.2 1115.2,353.0 1123.7,353.6 1132.2,354.2 1140.7,354.7 1149.1,355.2 1157.6,355.7 1166.1,356.0 1174.6,356.4 1183.0,356.7 1191.5,357.0 1200.0,357.2 1200.0,359"/>
+          <polyline class="null" points="0.0,359.0 7.5,359.0 15.0,359.0 22.5,359.0 30.0,359.0 37.5,359.0 45.0,359.0 52.5,359.0 60.0,359.0 67.5,359.0 75.0,359.0 82.5,359.0 90.0,359.0 97.5,359.0 105.0,359.0 112.5,359.0 120.0,359.0 127.5,359.0 135.0,359.0 142.5,359.0 150.0,358.9 157.5,358.9 165.0,358.9 172.5,358.9 180.0,358.8 187.5,358.8 195.0,358.7 202.5,358.6 210.0,358.5 217.5,358.4 225.0,358.2 232.5,358.0 240.0,357.8 247.5,357.4 255.0,357.0 262.5,356.5 270.0,355.9 277.5,355.2 285.0,354.3 292.5,353.3 300.0,352.0 307.5,350.5 315.0,348.8 322.5,346.7 330.0,344.3 337.5,341.5 345.0,338.3 352.5,334.6 360.0,330.4 367.5,325.6 375.0,320.2 382.5,314.2 390.0,307.4 397.5,300.0 405.0,291.8 412.5,282.9 420.0,273.2 427.5,262.7 435.0,251.5 442.5,239.5 450.0,226.9 457.5,213.6 465.0,199.9 472.5,185.6 480.0,171.0 487.5,156.2 495.0,141.2 502.5,126.3 510.0,111.6 517.5,97.3 525.0,83.5 532.5,70.4 540.0,58.1 547.5,46.8 555.0,36.7 562.5,27.9 570.0,20.5 577.5,14.7 585.0,10.4 592.5,7.9 600.0,7.0 607.5,7.9 615.0,10.4 622.5,14.7 630.0,20.5 637.5,27.9 645.0,36.7 652.5,46.8 660.0,58.1 667.5,70.4 675.0,83.5 682.5,97.3 690.0,111.6 697.5,126.3 705.0,141.2 712.5,156.2 720.0,171.0 727.5,185.6 735.0,199.9 742.5,213.6 750.0,226.9 757.5,239.5 765.0,251.5 772.5,262.7 780.0,273.2 787.5,282.9 795.0,291.8 802.5,300.0 810.0,307.4 817.5,314.2 825.0,320.2 832.5,325.6 840.0,330.4 847.5,334.6 855.0,338.3 862.5,341.5 870.0,344.3 877.5,346.7 885.0,348.8 892.5,350.5 900.0,352.0 907.5,353.3 915.0,354.3 922.5,355.2 930.0,355.9 937.5,356.5 945.0,357.0 952.5,357.4 960.0,357.8 967.5,358.0 975.0,358.2 982.5,358.4 990.0,358.5 997.5,358.6 1005.0,358.7 1012.5,358.8 1020.0,358.8 1027.5,358.9 1035.0,358.9 1042.5,358.9 1050.0,358.9 1057.5,359.0 1065.0,359.0 1072.5,359.0 1080.0,359.0 1087.5,359.0 1095.0,359.0 1102.5,359.0 1110.0,359.0 1117.5,359.0 1125.0,359.0 1132.5,359.0 1140.0,359.0 1147.5,359.0 1155.0,359.0 1162.5,359.0 1170.0,359.0 1177.5,359.0 1185.0,359.0 1192.5,359.0 1200.0,359.0"/>
+          <polyline class="obs" points="0.0,357.2 7.5,357.0 15.0,356.8 22.5,356.5 30.0,356.2 37.5,355.9 45.0,355.5 52.5,355.1 60.0,354.7 67.5,354.2 75.0,353.7 82.5,353.1 90.0,352.5 97.5,351.8 105.0,351.1 112.5,350.3 120.0,349.4 127.5,348.5 135.0,347.5 142.5,346.4 150.0,345.3 157.5,344.0 165.0,342.7 172.5,341.2 180.0,339.7 187.5,338.1 195.0,336.3 202.5,334.5 210.0,332.5 217.5,330.4 225.0,328.2 232.5,325.9 240.0,323.5 247.5,320.9 255.0,318.2 262.5,315.4 270.0,312.4 277.5,309.4 285.0,306.2 292.5,302.9 300.0,299.4 307.5,295.9 315.0,292.2 322.5,288.4 330.0,284.6 337.5,280.6 345.0,276.5 352.5,272.3 360.0,268.1 367.5,263.8 375.0,259.5 382.5,255.1 390.0,250.6 397.5,246.2 405.0,241.7 412.5,237.2 420.0,232.8 427.5,228.3 435.0,224.0 442.5,219.6 450.0,215.4 457.5,211.2 465.0,207.1 472.5,203.2 480.0,199.4 487.5,195.7 495.0,192.2 502.5,188.9 510.0,185.7 517.5,182.8 525.0,180.0 532.5,177.5 540.0,175.2 547.5,173.2 555.0,171.4 562.5,169.9 570.0,168.7 577.5,167.7 585.0,167.0 592.5,166.6 600.0,166.4 607.5,166.6 615.0,167.0 622.5,167.7 630.0,168.7 637.5,169.9 645.0,171.4 652.5,173.2 660.0,175.2 667.5,177.5 675.0,180.0 682.5,182.8 690.0,185.7 697.5,188.9 705.0,192.2 712.5,195.7 720.0,199.4 727.5,203.2 735.0,207.1 742.5,211.2 750.0,215.4 757.5,219.6 765.0,224.0 772.5,228.3 780.0,232.8 787.5,237.2 795.0,241.7 802.5,246.2 810.0,250.6 817.5,255.1 825.0,259.5 832.5,263.8 840.0,268.1 847.5,272.3 855.0,276.5 862.5,280.6 870.0,284.6 877.5,288.4 885.0,292.2 892.5,295.9 900.0,299.4 907.5,302.9 915.0,306.2 922.5,309.4 930.0,312.4 937.5,315.4 945.0,318.2 952.5,320.9 960.0,323.5 967.5,325.9 975.0,328.2 982.5,330.4 990.0,332.5 997.5,334.5 1005.0,336.3 1012.5,338.1 1020.0,339.7 1027.5,341.2 1035.0,342.7 1042.5,344.0 1050.0,345.3 1057.5,346.4 1065.0,347.5 1072.5,348.5 1080.0,349.4 1087.5,350.3 1095.0,351.1 1102.5,351.8 1110.0,352.5 1117.5,353.1 1125.0,353.7 1132.5,354.2 1140.0,354.7 1147.5,355.1 1155.0,355.5 1162.5,355.9 1170.0,356.2 1177.5,356.5 1185.0,356.8 1192.5,357.0 1200.0,357.2"/>
+          <polyline class="null-in" points="267.9,356.1 273.1,355.7 278.2,355.1 283.4,354.5 288.6,353.8 293.8,353.1 299.0,352.2 304.2,351.2 309.4,350.1 314.6,348.9 319.8,347.5 325.0,345.9 330.2,344.2 335.4,342.3 340.6,340.2 345.8,337.9 351.0,335.4 356.2,332.6 361.4,329.5 366.6,326.2 371.8,322.6 377.0,318.7 382.2,314.4 387.4,309.9 392.6,305.0 397.8,299.7 403.0,294.1 408.2,288.1 413.4,281.8 418.6,275.1 423.8,268.0"/>
+          <polyline class="null-in" points="776.2,268.0 781.4,275.1 786.6,281.8 791.8,288.1 797.0,294.1 802.2,299.7 807.4,305.0 812.6,309.9 817.8,314.4 823.0,318.7 828.2,322.6 833.4,326.2 838.6,329.5 843.8,332.6 849.0,335.4 854.2,337.9 859.4,340.2 864.6,342.3 869.8,344.2 875.0,345.9 880.2,347.5 885.4,348.9 890.6,350.1 895.8,351.2 901.0,352.2 906.2,353.1 911.4,353.8 916.6,354.5 921.8,355.1 926.9,355.7 932.1,356.1"/>
+          <line x1="0" y1="359" x2="1200" y2="359"/>
+        </svg>
+        <div class="tails">
+          <div><b>18.6%</b>beyond the lower threshold<br>5% expected</div>
+          <div><b>18.2%</b>beyond the upper threshold<br>5% expected</div>
+        </div>
+        <figcaption>
+          The standard test looks only at the right. Dashed line: the null. Solid line: the
+          autoencoder features. Percentages are from the paper; the curves are idealised
+          normal distributions with a shared centre, not the measured data.
+        </figcaption>
+      </figure>
+    </article>
 
-            <p class="where">
-              EMBL-EBI, Saez Lab, with the Wellcome Sanger Institute ·
-              with Rory Maizels
-            </p>
+    <article class="work row">
+      <div class="margin">
+        <p>2024 to present</p>
+        <p>Université Euromed de Fès</p>
+        <p>First author</p>
+        <p>Under review, ISME Communications. <a href="https://www.biorxiv.org/content/10.64898/2026.09.16.752070v1">Read the preprint</a></p>
+      </div>
+      <div class="text">
+        <h3>Multiplex bacterial interaction networks</h3>
+        <p>
+          I designed and ran a trait-resolved interaction study across 60 soil bacterial
+          strains: pairwise assays producing 12 directed interaction layers, analysed as one
+          multilayer network rather than a single graph.
+        </p>
+        <p>
+          No single ranking of strains holds across the layers, and interactions depend on
+          context: growth inhibition fell from 22% of directed pairs to 7% when colonies
+          were kept apart. The
+          analysis places the strains in a low-dimensional space of antagonistic, metabolic
+          and morphogenetic strategies. A single directed graph cannot represent such a
+          system. That problem is what led to AnnNet.
+        </p>
+      </div>
+    </article>
 
-            <p>
-              I simulate published gene-regulatory networks with ordinary differential
-              equations and realistic count noise, where the underlying mechanism is known.
-              I test which perturbation protocols distinguish competing mechanisms and,
-              more importantly, whether the remaining ambiguity changes a prediction or
-              the intervention one would choose. The current comparison includes knockdowns,
-              knockouts and calibrated, state-dependent increases in transcription-factor
-              production, analogous to enhancer-driven constructs.
-            </p>
+    <article class="work row">
+      <div class="margin">
+        <p>2025</p>
+        <p>Helmholtz Munich, Lücken Lab</p>
+        <p>Middle author</p>
+        <p>Preprint. <a href="https://openreview.net/pdf?id=0eenZ5FvH1">Read the preprint</a></p>
+      </div>
+      <div class="text">
+        <h3>SampleCLR: <span style="white-space:nowrap">patient-level</span> representations from single-cell transcriptomics</h3>
+        <p>
+          A contrastive, attention-based model that learns patient-level representations from
+          single-cell data; the paper reports state-of-the-art disease-stratification
+          performance. I contributed the interpretability and transfer-learning analyses and
+          parts of the architecture design, and tested whether the representations transfer
+          across biological systems rather than only fitting the training benchmark.
+        </p>
+      </div>
+    </article>
 
-            <p>
-              The next part moves to perturbation data from differentiating stem cells.
-              I plan to learn causal representations of regulatory state, evaluate predictions
-              for interventions held out from training, and investigate the selection of
-              interventions toward a target cell state. This work is ongoing; prospective
-              functional control remains the goal, not a result already established.
-            </p>
-
-            <span class="venue">
-              <b>Research project</b> 09/2026–02/2027, remote ·
-              <b>thesis</b> 02–08/2027, full time on site
-            </span>
-          </div>
-        </article>
-
-
-        <article class="layer">
-          <div class="idx">2025–</div>
-          <div>
-            <p class="tag">Biological networks · infrastructure</p>
-
-            <h3>
-              <a href="https://annnet.sysbioverse.org/">AnnNet</a> and <a href="https://sysbioverse.org/">SysBioVerse</a>
-            </h3>
-
-            <p class="where">
-              EMBL-EBI, Saez Lab, with Open Targets · lead developer
-            </p>
-
-            <p>
-              AnnNet is AnnData for biological networks. One annotated container holds
-              directed, signed, hyperedge, multilayer and condition-specific structure, with
-              lossless storage and interoperability with NetworkX, igraph, graph-tool and
-              PyTorch Geometric. A plain directed graph is only one special case, which
-              matters because biological interactions often change with context, and a
-              single graph throws that context away. I designed and built the core: the
-              incidence representation, the annotation model, the storage format and the
-              library interfaces. Groups at EMBL-EBI and Imperial College London use it, and
-              it is developed with scverse core developers so that it fits the single-cell
-              Python ecosystem.
-            </p>
-
-            <p>
-              It is now growing into <b>SysBioVerse</b> (2026–), a network-biology
-              consortium with scverse: one interface for regulatory, signalling, metabolic,
-              cell–cell and multi-omic causal inference, so that methods which model
-              biological structure differently can be compared and combined instead of being
-              reimplemented for each paper.
-            </p>
-
-            <span class="venue">
-              <b>Lead developer</b> · co-first author, preprint forthcoming
-            </span>
-          </div>
-        </article>
-
-
-        <article class="layer">
-          <div class="idx">2024–2026</div>
-          <div>
-            <p class="tag">Experimental systems biology · interaction networks</p>
-
-            <h3>Multiplex bacterial interaction networks</h3>
-
-            <p class="where">
-              Université Euromed de Fès
-            </p>
-
-            <p>
-              A trait-resolved interaction study across 60 soil bacterial strains, which I
-              designed and ran: pairwise assays producing 12 directed interaction layers,
-              analysed as one multilayer network rather than a single graph. The analysis
-              places the strains in a low-dimensional space of antagonistic, metabolic and
-              morphogenetic strategies, and shows that the sign and strength of an
-              interaction depend on context rather than being fixed for a pair of strains.
-              That result is where AnnNet started: a single directed graph cannot represent
-              a system whose edges change meaning with conditions.
-            </p>
-
-            <span class="venue">
-              <b>First author</b> ·
-              <a href="https://www.biorxiv.org/content/10.64898/2026.09.16.752070v1">bioRxiv preprint</a>
-              · under review, ISME&nbsp;Communications
-            </span>
-          </div>
-        </article>
-
-
-        <article class="layer">
-          <div class="idx">2026</div>
-          <div>
-            <p class="tag">Interpretability · null calibration</p>
-
-            <h3>Sparsity, not alignment</h3>
-
-            <p class="where">
-              Sole author
-            </p>
-
-            <p>
-              Do the &ldquo;features&rdquo; that sparse autoencoders find in a genomic
-              foundation model correspond to regulatory mechanism? I tested this against
-              per-base causal ground truth from saturation-mutagenesis massively parallel
-              reporter assays. Run the standard way, the test reports a discovery that
-              survives every control such claims usually get: label shuffling, repeat
-              masking, a likelihood baseline, three seeds, two autoencoder families and two
-              architectures. The discovery is an artifact. The test thresholds one tail of a
-              null distribution, and the same false-discovery-rate procedure applied to the
-              other tail finds even more &ldquo;discoveries&rdquo;. The two distributions
-              differ in spread, not in location, and the effect grows with dictionary size,
-              because sparser units simply have noisier scores. Replicating across seeds
-              and architectures rules out a coding error, not a wrong null, which is why the
-              usual controls could not catch it.
-            </p>
-
-            <span class="venue">
-              <b>Sole author</b> · accepted, NeurIPS 2026 workshop · 
-              <a href="https://openreview.net/forum?id=ylq4DuLQjX">paper</a>
-            </span>
-          </div>
-        </article>
+    <article class="work row">
+      <div class="margin">
+        <p>2024–2025</p>
+        <p>MD Anderson Cancer Center and KAUST</p>
+      </div>
+      <div class="text">
+        <h3>Biomarker combinations from epigenomic data</h3>
+        <p>An analysis pipeline for detecting biomarker combinations from epigenomic data.</p>
+      </div>
+    </article>
+  </section>
 
 
-        <article class="layer">
-          <div class="idx">2025</div>
-          <div>
-            <p class="tag">Cellular state · representation learning</p>
+  <section id="questions">
+    <h2>Research agenda</h2>
 
-            <h3>SampleCLR: patient-level representations from single-cell data</h3>
+    <div class="work open text">
+      <h3>Working backwards from the cell we want</h3>
+      <p>
+        <a href="https://doi.org/10.1016/j.cell.2006.07.024">Takahashi and Yamanaka</a>
+        showed that four factors could reprogramme mouse fibroblasts into
+        pluripotent stem cells. Could we have predicted a combination that
+        would work before anyone tried it?
+      </p>
+      <p>
+        For any starting population of cells and any target state, I want to
+        determine whether the transition is possible with the interventions
+        available. If it is, I want to derive the best sequence and timing
+        of those interventions.
+      </p>
+    </div>
 
-            <p class="where">
-              Helmholtz Munich, Lücken Lab · research collaborator
-            </p>
+    <div class="work row">
+      <div class="margin">
+        <h3>Cell state</h3>
+        <p>
+          In melanoma, <a href="https://doi.org/10.1038/nature22794">Shaffer and colleagues</a>
+          found that gene expression before treatment helped predict which
+          cells would develop drug resistance.
+        </p>
+      </div>
+      <div class="text">
+        <p>
+          What is the smallest set of measurements that makes a cell’s history
+          irrelevant to predicting its chances of reaching the target by a
+          given time? A description that works when I leave the cell alone
+          may fail when I intervene. I want one that holds for every
+          intervention under consideration.
+        </p>
+        <p>
+          If history still helps, what information must a missing variable
+          carry? Since proteins do much of the work in a cell, I would look
+          first at their abundance, location and activity. That is why I am
+          particularly interested in reliable single-cell proteomics.
+        </p>
+      </div>
+    </div>
 
-            <p>
-              A model combining contrastive learning and multi-head attention that learns
-              patient-level embeddings from single-cell transcriptomics; the paper reports
-              state-of-the-art results on disease-stratification benchmarks. I contributed
-              the interpretability and transfer-learning analyses and parts of the
-              architecture design, including tests of whether the representations transfer
-              across biological systems rather than only fitting the benchmark.
-            </p>
+    <div class="work row">
+      <div class="margin">
+        <h3>Regulation</h3>
+        <p>
+          When a model learns a feature, I want to rule out
+          <a href="https://openreview.net/forum?id=ylq4DuLQjX">evaluation artefacts</a>
+          and test whether it helps predict responses to unseen perturbations.
+        </p>
+      </div>
+      <div class="text">
+        <p>
+          When are genes the right units for a causal model of regulation?
+          I want to know which relationships a fixed network captures and
+          which it misses as feedback unfolds and the cell changes state.
+        </p>
+        <p>
+          I am exploring whether a single regulatory signal can be distributed
+          across many genes. Reading it may require knowing which genes are
+          active, how chromatin is organised and which transcription factors
+          have access to which enhancers.
+        </p>
+      </div>
+    </div>
 
-            <span class="venue">
-              <b>Preprint</b> ·
-              <a href="https://openreview.net/pdf?id=0eenZ5FvH1">
-                &ldquo;Great patients embed alike: contrastive learning for sample
-                representation from single-cell data&rdquo;
-              </a>
-            </span>
-          </div>
-        </article>
-
+    <div class="work row">
+      <div class="margin">
+        <h3>Control</h3>
+        <p>
+          Where a cell’s own regulatory mechanisms fall short, I am interested
+          in designing synthetic ones.
+        </p>
+      </div>
+      <div class="text">
+        <p>
+          Two models can fit the same data. I want to identify the disagreements
+          that would change which intervention I choose, then design experiments
+          to resolve them.
+        </p>
+        <p>
+          I expect my ideas about state and regulation to change. I would
+          judge any approach by the interventions it selects in advance for
+          transitions it has never seen. What fraction of cells acquire the
+          intended function, and how long do they retain it? If gene expression
+          matches the target but the function is missing, I want to know why.
+        </p>
       </div>
     </div>
   </section>
 
 
-  <section class="section" id="clinical-experience">
-    <div class="wrap">
+  <section id="publications">
+    <h2>Publications, preprints and manuscripts</h2>
 
-      <div class="section-head">
-        <h2>Clinical laboratory experience</h2>
-        <p class="section-note">
-          Two one-month internships, with an emphasis on immunology.
-        </p>
+    <div class="record row">
+      <p class="margin">First author<br>Under review, ISME Communications</p>
+      <div>
+        <p class="title">Multilayer interaction networks reveal multidimensional ecological strategies and context-dependent competition in soil actinobacteria</p>
+        <p>Y. Zerta, et al. bioRxiv (2026). <a href="https://www.biorxiv.org/content/10.64898/2026.09.16.752070v1">doi:10.64898/2026.09.16.752070</a></p>
       </div>
+    </div>
 
-      <div class="stack">
+    <div class="record row">
+      <p class="margin">Sole author<br>Accepted, workshop paper</p>
+      <div>
+        <p class="title">Sparsity, not alignment: how a standard interpretability test manufactures discovery in a genomic foundation model</p>
+        <p>Y. Naciri Zerta. NeurIPS 2026 workshop. <a href="https://openreview.net/forum?id=ylq4DuLQjX">OpenReview</a></p>
+      </div>
+    </div>
 
-        <article class="layer">
-          <div class="idx">1 month</div>
-          <div>
-            <p class="tag">Immunology · clinical analyses</p>
-            <h3>Centre Hospitalier Provincial de Khénifra</h3>
-            <p class="where">Khénifra, Morocco · clinical laboratory intern</p>
-            <p>
-              Performed routine immunological assays during a rotation spanning
-              immunology, haematology, biochemistry and microbiology.
-            </p>
-          </div>
-        </article>
+    <div class="record row">
+      <p class="margin">Middle author<br>Preprint</p>
+      <div>
+        <p class="title">Great patients embed alike: contrastive learning for sample representation from single-cell data</p>
+        <p><a href="https://openreview.net/pdf?id=0eenZ5FvH1">OpenReview (PDF)</a></p>
+      </div>
+    </div>
 
-        <article class="layer">
-          <div class="idx">1 month</div>
-          <div>
-            <p class="tag">Immunology · clinical analyses</p>
-            <h3>Hôpital Cheikh Zayed</h3>
-            <p class="where">Rabat, Morocco · clinical laboratory intern</p>
-            <p>
-              Performed routine immunological assays during a rotation spanning
-              immunology, haematology, biochemistry and microbiology.
-            </p>
-          </div>
-        </article>
-
+    <div class="record row">
+      <p class="margin">Co-first author<br>In preparation, not public</p>
+      <div>
+        <p class="title">AnnNet: a unified annotated-graph structure for biological networks</p>
       </div>
     </div>
   </section>
 
 
-  <section class="section" id="questions">
-    <div class="wrap">
+  <section id="background">
+    <h2>Background</h2>
 
-      <div class="section-head">
-        <h2>Research questions</h2>
-        <p class="section-note">
-          These are the problems I want to investigate, not claims that I have solved them.
+    <div class="record row">
+      <p class="margin">Education<br>Expected 2027</p>
+      <div>
+        <p class="title">Ingénieur d’État en Biotechnologies (State Engineer, Biotechnology)</p>
+        <p>
+          Université Euromed de Fès, Morocco. Five-year engineering degree,
+          Master’s-equivalent, 300 ECTS (European Credit Transfer and Accumulation System).
+        </p>
+        <p>
+          Coursework in systems biology, synthetic microbiology, recombinant DNA technology,
+          statistical genetics, analytic chemistry, organic chemistry, probability and
+          statistics.
         </p>
       </div>
-
-      <div class="next">
-        <div class="arrow">01 /</div>
-        <div>
-          <h3>Which uncertainty matters for intervention?</h3>
-          <p>
-            Several mechanisms may explain the same observations. But we do not always need
-            to identify every interaction: we need to resolve the differences that would
-            change an intervention decision. Which experiments are most informative for that
-            decision, rather than merely for reconstructing a network?
-          </p>
-          <span class="venue">Experimental design · causal identifiability · perturbation response</span>
-        </div>
-      </div>
-
-      <div class="next">
-        <div class="arrow">02 /</div>
-        <div>
-          <h3>What description of cell state survives an unseen perturbation?</h3>
-          <p>
-            Genes are measurable, but intervention effects may be coordinated across genes
-            and change over time. Regulatory activities, programmes and dynamical responses
-            might be more useful for prediction. Learned latent features are not exempt from
-            scrutiny: my work on model interpretation showed how convincing features can
-            arise from evaluation artifacts. I want representations that earn their meaning
-            by predicting experimental responses.
-          </p>
-          <span class="venue">Causal representation learning · dynamics · out-of-distribution evaluation</span>
-        </div>
-      </div>
-
-      <div class="next">
-        <div class="arrow">03 /</div>
-        <div>
-          <h3>Can we design a change in cellular function, not just in expression?</h3>
-          <p>
-            A desired transcriptional signature is not sufficient evidence of a functional
-            or stable cell state. The longer-term test is to select interventions in advance,
-            measure what the cells actually do, and understand failures across contexts.
-            I am interested in both manipulating endogenous regulation and designing
-            synthetic regulatory systems when existing control mechanisms are insufficient.
-          </p>
-          <span class="venue">Cell-state engineering · prospective validation · synthetic regulation</span>
-        </div>
-      </div>
-
     </div>
-  </section>
 
-
-  <section class="section">
-    <div class="wrap">
-
-      <div class="section-head">
-        <h2>Background</h2>
+    <div class="record row">
+      <p class="margin">Clinical laboratory</p>
+      <div>
+        <p class="title">Hôpital Cheikh Zaid, Rabat, July–August 2025<br>Centre Hospitalier Provincial de Khénifra, July 2023</p>
+        <p>
+          Internships rotating through immunology, haematology, biochemistry and
+          microbiology, with an emphasis on immunology and hands-on routine immunological
+          assays.
+        </p>
       </div>
+    </div>
 
-      <div class="grid2">
-
-        <div class="block edu">
-          <p class="blabel">
-            Education
-          </p>
-
-          <h3>
-            Ingénieur d’État en Biotechnologies
-          </h3>
-
-          <p class="where">
-            Université Euromed de Fès (UEMF), Morocco
-          </p>
-
-          <p>
-            Expected 2027 · five-year engineering degree, Master’s-equivalent,
-            300 ECTS · wet-lab-trained biotechnology engineer. Coursework in systems
-            biology, synthetic biology, recombinant DNA technology, advanced microbiology,
-            statistical genetics, optimization, probability &amp; statistics.
-          </p>
-
-          <div class="langs">
-            <p class="blabel">
-              Languages
-            </p>
-
-            <p>
-              English &amp; French (fluent) · Arabic &amp; Tamazight (native) ·
-              Spanish (basic)
-            </p>
-          </div>
-        </div>
-
-
-        <div class="block skills">
-          <p class="blabel">
-            What I work with
-          </p>
-
-          <dl>
-
-            <div>
-              <dt>
-                Causal &amp; representation learning
-              </dt>
-
-              <dd>
-                Causal representation learning, identifiability theory, interventional and
-                counterfactual inference, sparse and overcomplete latent-variable models,
-                contrastive learning, mechanistic interpretability
-              </dd>
-            </div>
-
-
-            <div>
-              <dt>
-                Statistical modelling
-              </dt>
-
-              <dd>
-                ODE models of gene regulation, Bayesian model fitting, high-dimensional
-                and sparse inference
-              </dd>
-            </div>
-
-
-            <div>
-              <dt>
-                Evaluation design
-              </dt>
-
-              <dd>
-                Interventional ground truth, null calibration, permutation inference,
-                multiple testing, group-structured cross-validation, leakage diagnosis,
-                noise ceilings, planted nulls
-              </dd>
-            </div>
-
-
-            <div>
-              <dt>
-                Genomics &amp; regulation
-              </dt>
-
-              <dd>
-                Gene regulatory networks, perturbational genomics, single-cell
-                transcriptomics, massively parallel reporter assay data, statistical
-                genetics
-              </dd>
-            </div>
-
-
-            <div>
-              <dt>
-                Systems biology
-              </dt>
-
-              <dd>
-                Mechanistic and dynamical modelling, multilayer and hypergraph
-                formalisms, prior-knowledge integration
-              </dd>
-            </div>
-
-
-            <div>
-              <dt>
-                Foundation models
-              </dt>
-
-              <dd>
-                Genomic and protein language models: embedding extraction, probing,
-                evaluation design
-              </dd>
-            </div>
-
-
-            <div>
-              <dt>
-                Engineering
-              </dt>
-
-              <dd>
-                Python (PyTorch, NumPy, scikit-learn), Bash, Docker, GCP · scientific
-                library and API design, open-source maintenance
-              </dd>
-            </div>
-
-
-            <div>
-              <dt>
-                Wet lab
-              </dt>
-
-              <dd>
-                Recombinant DNA technology, genome engineering, molecular cloning,
-                high-throughput bacterial culture, routine immunological assays
-              </dd>
-            </div>
-
-          </dl>
-        </div>
-
-      </div>
+    <div class="record row">
+      <p class="margin">Causal inference and representation learning</p>
+      <p>Intervention-relevant identifiability, perturbation generalization, causal representations, sparse autoencoders, contrastive learning, mechanistic interpretability</p>
+    </div>
+    <div class="record row">
+      <p class="margin">Modelling and statistics</p>
+      <p>Ordinary differential equation models of gene regulation, Bayesian model fitting, high-dimensional and sparse inference</p>
+    </div>
+    <div class="record row">
+      <p class="margin">Evaluation design</p>
+      <p>Interventional ground truth, null calibration, permutation inference, multiple testing, group-structured cross-validation, leakage diagnosis, noise ceilings, planted nulls</p>
+    </div>
+    <div class="record row">
+      <p class="margin">Genomics and regulation</p>
+      <p>Gene regulatory networks, perturbational genomics, single-cell transcriptomics, massively parallel reporter assay data, statistical genetics</p>
+    </div>
+    <div class="record row">
+      <p class="margin">Systems biology</p>
+      <p>Mechanistic and dynamical modelling, multilayer and hypergraph formalisms, prior-knowledge integration</p>
+    </div>
+    <div class="record row">
+      <p class="margin">Engineering</p>
+      <p>Python (PyTorch, NumPy, scikit-learn), scientific library design, open-source maintenance, GPU training, cloud computing, Docker</p>
+    </div>
+    <div class="record row">
+      <p class="margin">Wet lab</p>
+      <p>Molecular cloning, recombinant DNA, genome engineering, high-throughput microbial culture and interaction assays, routine immunological assays, analytical chemistry</p>
+    </div>
+    <div class="record row">
+      <p class="margin">Languages</p>
+      <p>English and French (fluent), Arabic and Tamazight (native), Spanish (basic)</p>
     </div>
   </section>
 
 </main>
 
-
-<footer>
-  <div class="wrap foot">
-
-    <nav class="links" aria-label="Profiles">
-      <a href="mailto:youssef.zerta@biomedtech.ueuromed.org">
-        <span>↳</span> Email
-      </a>
-
-      <a href="https://scholar.google.com/citations?user=NO59fb4AAAAJ&hl=en">
-        <span>↳</span> Google Scholar
-      </a>
-
-      <a href="https://github.com/L1BOLL">
-        <span>↳</span> GitHub
-      </a>
-
-      <a href="cv.pdf">
-        <span>↳</span> CV
-      </a>
-    </nav>
-
-    <span class="place">
-      Fez, Morocco
-    </span>
-
-  </div>
+<footer class="top">
+  <a href="mailto:youssef.zerta@biomedtech.ueuromed.org">youssef.zerta@biomedtech.ueuromed.org</a>
+  <nav class="links" aria-label="Profiles">
+    <a href="https://scholar.google.com/citations?user=NO59fb4AAAAJ&amp;hl=en">Google Scholar</a>
+    <a href="https://github.com/L1BOLL">GitHub</a>
+    <a href="cv.pdf">CV</a>
+  </nav>
 </footer>
 
-
-<script>
-(function(){
-
-  var reduce =
-    window.matchMedia &&
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-
-  var els =
-    document.querySelectorAll(".reveal");
-
-
-  if(
-    reduce ||
-    !("IntersectionObserver" in window)
-  ){
-
-    els.forEach(function(e){
-      e.classList.add("in");
-    });
-
-  }else{
-
-    els.forEach(function(e,i){
-      e.style.transitionDelay =
-        (i * 90) + "ms";
-    });
-
-    requestAnimationFrame(function(){
-
-      els.forEach(function(e){
-        e.classList.add("in");
-      });
-
-    });
-
-  }
-
-
-  var canvas =
-    document.getElementById("field");
-
-  if(
-    !canvas ||
-    !canvas.getContext
-  ){
-    return;
-  }
-
-
-  var ctx =
-    canvas.getContext("2d");
-
-  var w,
-      h,
-      dpr,
-      pts;
-
-
-  function rand(a,b){
-    return a + Math.random() * (b-a);
-  }
-
-
-  function gauss(){
-
-    var u =
-      Math.random();
-
-    var v =
-      Math.random();
-
-    return Math.sqrt(
-      -2 * Math.log(u)
-    ) *
-    Math.cos(
-      2 * Math.PI * v
-    );
-
-  }
-
-
-  function build(){
-
-    dpr =
-      Math.min(
-        window.devicePixelRatio || 1,
-        2
-      );
-
-    w =
-      canvas.clientWidth;
-
-    h =
-      canvas.clientHeight;
-
-    canvas.width =
-      w * dpr;
-
-    canvas.height =
-      h * dpr;
-
-    ctx.setTransform(
-      dpr,
-      0,
-      0,
-      dpr,
-      0,
-      0
-    );
-
-
-    var cx =
-      w * 0.74;
-
-    var cy =
-      h * 0.42;
-
-    var spread =
-      Math.min(w,h) * 0.34;
-
-
-    var clusters = [
-
-      {
-        x:cx,
-        y:cy,
-        s:1.0,
-        teal:false
-      },
-
-      {
-        x:cx + spread * 0.7,
-        y:cy - spread * 0.5,
-        s:0.62,
-        teal:true
-      },
-
-      {
-        x:cx - spread * 0.6,
-        y:cy + spread * 0.55,
-        s:0.7,
-        teal:false
-      },
-
-      {
-        x:cx + spread * 0.2,
-        y:cy + spread * 0.75,
-        s:0.5,
-        teal:true
-      }
-
-    ];
-
-
-    var n =
-      Math.round(
-        Math.min(
-          160,
-          (w*h)/5200
-        )
-      );
-
-
-    pts = [];
-
-
-    for(
-      var i=0;
-      i<n;
-      i++
-    ){
-
-      var c =
-        clusters[
-          i % clusters.length
-        ];
-
-
-      var sp =
-        spread *
-        c.s *
-        0.5;
-
-
-      pts.push({
-
-        bx:
-          c.x +
-          gauss() * sp,
-
-        by:
-          c.y +
-          gauss() * sp,
-
-        r:
-          rand(
-            0.8,
-            2.2
-          ),
-
-        a:
-          rand(
-            0.10,
-            0.42
-          ),
-
-        teal:
-          c.teal &&
-          Math.random() < 0.65,
-
-        ph:
-          rand(
-            0,
-            Math.PI * 2
-          ),
-
-        amp:
-          rand(
-            2,
-            7
-          ),
-
-        sp:
-          rand(
-            0.10,
-            0.30
-          )
-
-      });
-
-    }
-
-  }
-
-
-  function draw(t){
-
-    ctx.clearRect(
-      0,
-      0,
-      w,
-      h
-    );
-
-
-    for(
-      var i=0;
-      i<pts.length;
-      i++
-    ){
-
-      var p =
-        pts[i];
-
-
-      var dx =
-        reduce
-        ? 0
-        : Math.cos(
-            t * 0.0004 *
-            p.sp +
-            p.ph
-          ) *
-          p.amp;
-
-
-      var dy =
-        reduce
-        ? 0
-        : Math.sin(
-            t * 0.0004 *
-            p.sp +
-            p.ph * 1.3
-          ) *
-          p.amp;
-
-
-      ctx.beginPath();
-
-
-      ctx.arc(
-        p.bx + dx,
-        p.by + dy,
-        p.r,
-        0,
-        Math.PI * 2
-      );
-
-
-      ctx.fillStyle =
-        p.teal
-        ? "rgba(31,111,120," + p.a + ")"
-        : "rgba(15,30,29," + (p.a * 0.8) + ")";
-
-
-      ctx.fill();
-
-    }
-
-
-    if(!reduce){
-      requestAnimationFrame(draw);
-    }
-
-  }
-
-
-  function start(){
-
-    build();
-
-    if(reduce){
-
-      draw(0);
-
-    }else{
-
-      requestAnimationFrame(draw);
-
-    }
-
-  }
-
-
-  var rt;
-
-
-  window.addEventListener(
-    "resize",
-    function(){
-
-      clearTimeout(rt);
-
-      rt =
-        setTimeout(
-          start,
-          180
-        );
-
-    }
-  );
-
-
-  start();
-
-})();
-</script>
-
+</div>
 </body>
 </html>
